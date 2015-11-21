@@ -42,14 +42,15 @@ std::vector<unsigned char> encrypted_message_bytes = encrypted_message.ToBytes()
 // ==============================================
 
 // On the RECIPIENT SIDE
-
-// the CryptoEngine context
+// Init the CryptoEngine context
 std::string context_recipient("peer1.example.com");
+
+CryptoEngine engine_recipient(context_recipient);
 
 // Deserialize it back on the other side
 EncryptedMessage deserialized_encrypted_message = EncryptedMessage::FromBytes(encrypted_message_bytes);
 
 // Decrypt
-Message decrypted_message = crypto.Decrypt(deserialized_encrypted_message);
+Message decrypted_message = engine_recipient.Decrypt(deserialized_encrypted_message);
 
 ```
