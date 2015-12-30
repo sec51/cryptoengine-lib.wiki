@@ -29,7 +29,7 @@ In addition a counter is added at each call of the HKDF function to the `context
 
 Whenever the library is initialised the HKDF specific key and the salt are automatically re-generated. Nonces are public and is `enough` that they are different from each message sent. (bit of an oversimplification here...)
 
-=== IMPORTANT
+### IMPORTANT
 
 At the moment the library does not rotate the HKDF key and the salt when the max uint64 counter is reached. The library just assumes that before sending `9,223,372,036,854,775,807` messages to the same recipient, the process running the engine is restarted at least once. This is definitely an improvement needed.
 
