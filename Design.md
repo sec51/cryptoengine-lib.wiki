@@ -3,6 +3,8 @@
 The library is just a wrapper around existing crypto libraries, specifically NaCl and BoringSSL/LibreSSL.
 It makes it easier to use the NaCl primitives by making some assumptions.
 
+Here the assumptions:
+
 The keys are automatically generated via the BoringSSL/LibreSSL `Rand_bytes()` function when the crypto engine is initialised. 
 
 If the crypto engine was initialised before, then it just loads the old keys. 
@@ -27,4 +29,8 @@ In addition a counter is added at each call of the HKDF function to the `context
 
 Whenever the library is initialised the HKDF specific key and the salt are automatically re-generated. Nonces are public and is `enough` that they are different from each message sent. (bit of an oversimplification here...)
 
+=== IMPORTANT
+
 At the moment the library does not rotate the HKDF key and the salt when the max uint64 counter is reached. The library just assumes that before sending `9,223,372,036,854,775,807` messages to the same recipient, the process running the engine is restarted at least once. This is definitely an improvement needed.
+
+In addition when public key encryption is used, the remote peer certificates are not validated. This means that the library can be subject to MITM attacks. One way to overcome this, is to copy the remote peer public key locally on the server used to communicate with the remote peer and initialise it via the VerificationEngine.
